@@ -1,0 +1,47 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[workspace]
+resolver = "2"
+members = [
+    "contracts/registry",
+    "contracts/test-utils",
+    "contracts/invoice",
+    "contracts/escrow",
+    "contracts/pool",
+    "contracts/pool_factory",
+    "contracts/ttl",
+    "contracts/pause",
+    "tests/integration",
+    "tests/migration",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["TrusTrove"]
+repository = "https://github.com/TrusTrove/TrusTrove-contract"
+
+[workspace.dependencies]
+soroban-sdk = { version = "23.5.3" }
+proptest = "1.0.0"
+trusttrove-registry = { path = "contracts/registry" }
+trusttrove-invoice = { path = "contracts/invoice" }
+trusttrove-escrow = { path = "contracts/escrow" }
+trusttrove-pool = { path = "contracts/pool" }
+trusttrove-pool-factory = { path = "contracts/pool_factory" }
+trusttrove-test-utils = { path = "contracts/test-utils" }
+trusttrove-pause = { path = "contracts/pause" }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
+
+[profile.release-with-logs]
+inherits = "release"
+debug-assertions = true
